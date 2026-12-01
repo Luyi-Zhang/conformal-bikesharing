@@ -1,0 +1,3 @@
+# Python 3.9+ standard library only for the reproducible audit and EDA.
+# Optional for interactive Jupyter UI (the included runner needs neither):
+# jupyterlab>=4
