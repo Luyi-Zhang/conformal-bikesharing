@@ -1,0 +1,25 @@
+name: Phase 2 reproducibility
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit-and-eda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run behavioral tests
+        run: python -m unittest discover -s tests -v
+      - name: Execute notebook in a clean process
+        run: python tools_run_notebook.py notebooks/01_EDA.ipynb
+      - name: Verify source and processed hashes
+        run: |
+          python - <<'PY'
+          from src.data_cleaning import sha
+          assert sha('data/raw/london_merged.csv') == 'db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446'
+          assert sha('data/processed/london_cleaned.csv') == '9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8'
+          PY
