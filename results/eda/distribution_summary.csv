@@ -1,0 +1,6 @@
+variable,first_window_n,last_window_n,first_median,last_median,first_q95,last_q95,ks_statistic,method,window_days,comparison_window
+cnt,671,664,631.0,675.0,2533.5,2653.1500000000005,0.05972922988526386,"Empirical KS distance, descriptive only",28,14
+t1,671,664,6.0,6.5,12.0,13.0,0.1359282135995547,"Empirical KS distance, descriptive only",28,14
+t2,671,664,2.5,3.75,12.0,13.0,0.1448700913938915,"Empirical KS distance, descriptive only",28,14
+hum,671,664,76.0,75.25,93.0,90.0,0.13849361679205643,"Empirical KS distance, descriptive only",28,14
+wind_speed,671,664,18.0,18.5,36.0,36.85000000000002,0.06309814518880297,"Empirical KS distance, descriptive only",28,14

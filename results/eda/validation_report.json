@@ -1,0 +1,10 @@
+{
+  "schema_matches": true,
+  "row_reconciliation": true,
+  "source_unchanged": true,
+  "processed_sorted": true,
+  "timestamp_unique_naive": true,
+  "labels_unchanged": true,
+  "split_ordered": true,
+  "csv_roundtrip": true
+}

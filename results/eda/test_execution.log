@@ -1,0 +1,10 @@
+test_deterministic_products (test_data_cleaning.AuditTests.test_deterministic_products) ... ok
+test_development_statistics_invariant_to_test_mutation (test_data_cleaning.AuditTests.test_development_statistics_invariant_to_test_mutation) ... ok
+test_nonfinite_and_empty_reports (test_data_cleaning.AuditTests.test_nonfinite_and_empty_reports) ... ok
+test_parse_missing_invalid_duplicate_gap_and_dst_candidate (test_data_cleaning.AuditTests.test_parse_missing_invalid_duplicate_gap_and_dst_candidate) ... ok
+test_real_data_roundtrip_and_immutability (test_data_cleaning.AuditTests.test_real_data_roundtrip_and_immutability) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.387s
+
+OK

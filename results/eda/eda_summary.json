@@ -1,0 +1,94 @@
+{
+  "scope": "development only",
+  "n": 10459,
+  "start": "2015-01-04 00:00:00",
+  "end": "2016-03-16 23:00:00",
+  "demand": {
+    "n": 10459,
+    "mean": 1076.3187685247156,
+    "median": 791.0,
+    "sd": 1034.2443058147921,
+    "min": 0.0,
+    "max": 7860.0,
+    "q01": 28.0,
+    "q05": 50.0,
+    "q25": 241.0,
+    "q75": 1554.5,
+    "q95": 3325.1000000000004,
+    "q99": 4346.84,
+    "iqr": 1313.5,
+    "skew": 1.399293514608563,
+    "zero_fraction": 9.561143512764126e-05
+  },
+  "weather_associations": [
+    {
+      "variable": "t1",
+      "n": 10459,
+      "pearson": 0.369733376303644
+    },
+    {
+      "variable": "t2",
+      "n": 10459,
+      "pearson": 0.34691607829604
+    },
+    {
+      "variable": "hum",
+      "n": 10459,
+      "pearson": -0.45536622198854254
+    },
+    {
+      "variable": "wind_speed",
+      "n": 10459,
+      "pearson": 0.09751872565785749
+    }
+  ],
+  "exact_offset_correlations": [
+    {
+      "lag_recorded_hours": 1,
+      "n_pairs": 10440,
+      "pearson": 0.7759056838749615
+    },
+    {
+      "lag_recorded_hours": 2,
+      "n_pairs": 10431,
+      "pearson": 0.4402275870011868
+    },
+    {
+      "lag_recorded_hours": 3,
+      "n_pairs": 10422,
+      "pearson": 0.22526166292815855
+    },
+    {
+      "lag_recorded_hours": 6,
+      "n_pairs": 10405,
+      "pearson": -0.08524174016917131
+    },
+    {
+      "lag_recorded_hours": 12,
+      "n_pairs": 10394,
+      "pearson": -0.2443092895782302
+    },
+    {
+      "lag_recorded_hours": 24,
+      "n_pairs": 10382,
+      "pearson": 0.7966304254212137
+    },
+    {
+      "lag_recorded_hours": 48,
+      "n_pairs": 10359,
+      "pearson": 0.6380874873439903
+    },
+    {
+      "lag_recorded_hours": 72,
+      "n_pairs": 10334,
+      "pearson": 0.5939195614669255
+    },
+    {
+      "lag_recorded_hours": 168,
+      "n_pairs": 10239,
+      "pearson": 0.8955741929291269
+    }
+  ],
+  "windows": 16,
+  "figure_format": "SVG vector; Python standard library"
+}

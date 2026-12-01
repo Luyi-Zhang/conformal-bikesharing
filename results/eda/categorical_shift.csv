@@ -1,0 +1,4 @@
+variable,first_n,comparison_n,total_variation,comparison_window,method
+weather_code,671,664,0.0845797496992441,14,Empirical total variation; descriptive only
+season,671,664,0.0,14,Empirical total variation; descriptive only
+is_weekend,671,664,4.488894475046523e-06,14,Empirical total variation; descriptive only

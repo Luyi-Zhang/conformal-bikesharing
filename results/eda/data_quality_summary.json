@@ -1,0 +1,17 @@
+{
+  "input_rows": 17414,
+  "output_rows": 17414,
+  "isolated_rows": 0,
+  "corrected_rows": 0,
+  "excluded_rows": 0,
+  "retained_flag_events": 445,
+  "missing_cell_events": 0,
+  "duplicate_rows": 0,
+  "naive_gap_events": 30,
+  "apparent_missing_hours": 130,
+  "invalid_counts": {},
+  "raw_sha256": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+  "processed_sha256": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+  "time_basis": "unknown (naive source timestamps; no physical-hour inference)",
+  "source_order_descents": 0
+}

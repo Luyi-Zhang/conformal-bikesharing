@@ -1,0 +1,1 @@
+rule_id,source_row_id,raw_timestamp,parsed_timestamp,field,issue_type,original_value,new_value,action,reason,evidence,rule_version,partition,resolution_status

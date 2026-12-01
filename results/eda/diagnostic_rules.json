@@ -1,0 +1,7 @@
+{
+  "scope": "development",
+  "q1": 241.0,
+  "q3": 1554.5,
+  "upper_tukey_fence": 3524.75,
+  "action": "flag only; never used for removal or as a model feature"
+}

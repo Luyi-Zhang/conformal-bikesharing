@@ -1,0 +1,37 @@
+{
+  "source_sha256": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+  "source_bytes": 1034821,
+  "time_basis": "unknown (naive source timestamps; no physical-hour inference)",
+  "split_basis": "60/20/20 elapsed time, rounded down to full calendar days before outcome EDA",
+  "provisional": true,
+  "intervals": [
+    {
+      "name": "development",
+      "start": "2015-01-04 00:00:00",
+      "end_exclusive": "2016-03-17 00:00:00",
+      "records": 10459,
+      "usable_labels": 10459
+    },
+    {
+      "name": "calibration",
+      "start": "2016-03-17 00:00:00",
+      "end_exclusive": "2016-08-10 00:00:00",
+      "records": 3469,
+      "usable_labels": 3469
+    },
+    {
+      "name": "test",
+      "start": "2016-08-10 00:00:00",
+      "end_exclusive": "2017-01-04 00:00:00",
+      "records": 3486,
+      "usable_labels": 3486
+    }
+  ],
+  "overlap": false,
+  "prior_test_exposure": "Unknown; earlier project EDA may have inspected full data. Do not claim a pristine blind test.",
+  "constraints": {
+    "development": "EDA and model selection",
+    "calibration": "formal calibration only; no tuning",
+    "test": "structural checks and final one-time evaluation only"
+  }
+}

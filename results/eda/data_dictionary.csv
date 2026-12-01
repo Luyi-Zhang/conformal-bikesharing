@@ -1,0 +1,16 @@
+field,unit_or_code,definition,role,caution,source_url
+timestamp,naive YYYY-MM-DD HH:MM:SS,Publisher timestamp for hourly grouping; timezone and DST resolution unknown,source,Never infer UTC or Europe/London,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+cnt,"nonnegative integer, starts/hour",Number of newly started rentals in recorded hour,target,Missing label cannot be filled; no target flags as features,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+t1,°C,Actual temperature,feature,Current measured value may be unavailable at forecast issue time,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+t2,°C,Feels-like temperature,feature,Current measured value may be unavailable at forecast issue time,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+hum,%,Relative humidity,feature,Physical validity 0–100,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+wind_speed,km/h,Wind speed,feature,Nonnegative,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+weather_code,nominal code,"1 clear, 2 scattered, 3 broken, 4 cloudy, 7 rain, 10 thunderstorm, 26 snow, 94 freezing fog",feature,"Retain raw code, do not treat as continuous",https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+is_holiday,0/1,Publisher holiday indicator,feature,Exact holiday convention not independently verified,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+is_weekend,0/1,Publisher weekend indicator,feature,Recorded-date calendar check only,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+season,nominal code,"0 spring, 1 summer, 2 autumn, 3 winter",feature,Publisher season boundaries not specified,https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md
+hour,0–23,Hour from recorded naive timestamp,deterministic time feature,Not proven local clock hour,Derived deterministically from source timestamp
+day_of_week,0=Monday..6=Sunday,Weekday from recorded naive timestamp,deterministic time feature,Not proven local date,Derived deterministically from source timestamp
+month,1–12,Month from recorded naive timestamp,deterministic time feature,Not proven local date,Derived deterministically from source timestamp
+year,calendar year,Year from recorded naive timestamp,deterministic time feature,Not proven local date,Derived deterministically from source timestamp
+date,YYYY-MM-DD,Date from recorded naive timestamp,deterministic time feature,Not proven local date,Derived deterministically from source timestamp
