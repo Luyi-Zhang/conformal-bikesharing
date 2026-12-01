@@ -1,0 +1,7 @@
+# Source and semantic verification
+
+The supplied file is `data/raw/london_merged.csv` (SHA-256 `db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446`, 1,034,821 bytes). The original publisher's [dataset page](https://www.kaggle.com/datasets/hmavrodiev/london-bike-sharing-dataset) and [author README](https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md) describe an hourly aggregation of TfL cycle hire starts joined to Freemeteo weather and UK holiday data. The author describes `cnt` as counts of new hires by trip start hour, `t1` and `t2` in °C, `hum` in percent, `wind_speed` in km/h, weather codes 1, 2, 3, 4, 7, 10, 26, 94, and seasons 0–3. The README does not specify the timezone of the merged CSV, how DST was resolved, or whether every omitted record is a lost observation. These remain unresolved.
+
+The publisher's site was used to verify field meaning, not to substitute a different file. The recovered local bytes have the uploaded file's recorded 1,034,821-byte size and 17,415 lines; an independent original upload SHA-256 was unavailable for comparison. Preserve this file as the local source of record and check its hash before any rerun.
+
+For redistribution and attribution, the publisher's dataset page includes TfL's data terms. This independent research project acknowledges: **Powered by TfL Open Data.** Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]. No endorsement by TfL is implied.
