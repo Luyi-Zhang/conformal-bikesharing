@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "summaries": [
+    {
+      "n_calibration": 8,
+      "replications": 5000,
+      "seed": 5108,
+      "exact_no_tie_rank_coverage": 1.0,
+      "estimate": 1.0,
+      "mcse": 0.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    {
+      "n_calibration": 9,
+      "replications": 5000,
+      "seed": 5109,
+      "exact_no_tie_rank_coverage": 0.9,
+      "estimate": 0.904,
+      "mcse": 0.004166149301213291,
+      "ci95_low": 0.895834347369622,
+      "ci95_high": 0.9121656526303781
+    },
+    {
+      "n_calibration": 24,
+      "replications": 5000,
+      "seed": 5124,
+      "exact_no_tie_rank_coverage": 0.92,
+      "estimate": 0.9154,
+      "mcse": 0.003935551803750016,
+      "ci95_low": 0.90768631846465,
+      "ci95_high": 0.92311368153535
+    },
+    {
+      "n_calibration": 100,
+      "replications": 5000,
+      "seed": 5200,
+      "exact_no_tie_rank_coverage": 0.900990099009901,
+      "estimate": 0.9052,
+      "mcse": 0.004142775880976426,
+      "ci95_low": 0.8970801592732862,
+      "ci95_high": 0.9133198407267138
+    },
+    {
+      "n_calibration": 24,
+      "replications": 50000,
+      "seed": 6124,
+      "exact_no_tie_rank_coverage": 0.92,
+      "estimate": 0.91844,
+      "mcse": 0.0012239931895235362,
+      "ci95_low": 0.9160409733485338,
+      "ci95_high": 0.9208390266514662
+    }
+  ],
+  "notes": "One independent calibration and new target per replicate; normal scores continuous; n=8 full-support case."
+}

@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "repetitions": 100,
+  "seed": 6206,
+  "scenario_strength_count": 17,
+  "replicate_rows": 61200,
+  "aggregate_rows": 2448,
+  "paired_rows": 54400,
+  "elapsed_seconds": 114.47062508300587,
+  "failures": 0,
+  "segment_bounds": {
+    "overall": [
+      0,
+      2880
+    ],
+    "pre": [
+      0,
+      720
+    ],
+    "transition": [
+      720,
+      1440
+    ],
+    "post": [
+      1440,
+      2880
+    ]
+  },
+  "primary_alpha": 0.1,
+  "methods": [
+    "raw_qr",
+    "fixed_residual",
+    "fixed_cqr",
+    "expanding_cqr",
+    "rolling_cqr_24",
+    "rolling_cqr_72",
+    "rolling_cqr_168",
+    "rolling_cqr_336",
+    "rolling_cqr_720"
+  ],
+  "synthetic_only": true
+}

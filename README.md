@@ -1,55 +1,57 @@
-# Conformal Bike-Sharing: London Demand Under Temporal Shift
+# Conformal Bike-Sharing: London demand under temporal shift
 
-An ongoing research project on hourly London cycle-hire demand and the reliability of prediction intervals under temporal dependence and changing distributions. The project contains a reproducible source audit and exploratory analysis (Phase 2), plus recorded-clock baseline model experiments (Phase 3). No conformal coverage or final-test performance is claimed yet.
+This AI-assisted research portfolio integrates the London source audit, temporal baselines, quantile regression, independent signed conformalized quantile regression (CQR), controlled simulation, and retrospective recorded-clock evaluation. It is not a peer-reviewed paper or a new coverage theorem.
 
-## Research question
+## Key results
 
-How do the choice and recency of calibration data affect the coverage and width of conformal prediction intervals for bike-sharing demand? The eventual forecast issue time, horizon, and available weather inputs must be fixed before the Phase 3 experiment.
+| Setting | Fixed signed CQR | Rolling CQR W=168 |
+|---|---:|---:|
+| Synthetic abrupt location shift strength 1, post plateau, 100 independent replicates | 73.54% coverage; width 36.20; interval score 71.00 | 90.57%; width 51.17; score 61.06 |
+| London retrospective, 3,323 common test targets | 91.63% coverage; width 709.90 rentals; score 975.02 | 90.67%; width 718.38; score 978.92 |
 
-## Current evidence
+The London rates use a **reconstructed** Phase 4 quantile model. Its development width matches the earlier report to two decimals (543.55), while interval score differs by 0.04. The original serialized package was unavailable on this computer, so byte identity and exact reproduction of the prior cloud empirical results are not claimed. W=168 was a recorded operational reference, not picked from the test. See the [six-page report](report/research_report.pdf), [editable source](report/research_report.md), [method comparison](results/empirical/method_comparison.csv), and [limitations](report/limitations.md).
 
-- 17,414 recorded hourly observations spanning 2015-01-04 through 2017-01-03. All source rows and valid observed targets are retained.
-- No missing source cells or duplicate recorded timestamps. There are 30 non-unit transitions (130 apparent missing naive hour labels); the source timezone and DST handling are unresolved.
-- A provisional chronological development/calibration/test split is frozen before exploratory outcome analysis. Statistics and figures use development data only.
-- Zero and high demand observations are kept. Development-only flags identify 445 observations for review and are never model inputs or removal rules.
-- Phase 3 status: **READY_WITH_LIMITATIONS** for restricted recorded-time experiments. Physical-hour lags, advance weather-dependent forecasting, and an unqualified blind-test claim need further evidence.
+## Pipeline and phase status
 
-See the [research report](report/phase2_eda_report.md), [Phase 3 readiness memo](report/phase3_readiness.md), and [source notes](references/source.md) for methods, exact counts, and limitations.
+Original London CSV → audited chronological split → development-only point and quantile models → signed CQR and synthetic rank checks → controlled synthetic shifts and released-score London evaluation → report.
 
-## Repository layout
+| Phase | Verified scope and limits | Evidence |
+|---|---|---|
+| 1 | Publisher metadata and attribution | [Source notes](references/source.md) |
+| 2 | Cleaning, EDA, split and fingerprints | [EDA report](report/phase2_eda_report.md), [split](results/eda/split_manifest.json) |
+| 3 | Four baseline families, selected point booster | [Baseline report](report/phase3_baseline_report.md), [manifest](results/baselines/final_model_manifest.json) |
+| 4 | Selected quantile booster recipe reconstructed; original serialized model unavailable | [Original report](report/phase4_quantile_report_original.md), [reconstruction manifest](results/quantile_regression/reconstruction_manifest.json) |
+| 5 | Signed CQR, tests and 70,000 independent rank repetitions | [Derivation](report/phase5_math_derivations.md), [rank validation](results/conformal/validation_report.json) |
+| 6 | 17 scenario/strength combinations × 100 independent streams | [Simulation report](report/phase6_simulation_report.md), [manifest](results/simulation/run_manifest.json) |
+| 7 | 3,290 calibration and 3,323 common test forecasts, retrospective | [Empirical report](report/phase7_empirical_report.md), [manifest](results/empirical/input_manifest.json) |
+| 8 | Integrated code, figures, six-page PDF, tests and CV text; remote sync pending verification | [Final readiness](report/final_readiness.md) |
 
-```text
-data/raw/                  Supplied source CSV, kept unchanged
-data/processed/            Audited experiment table
-notebooks/                 EDA notebook and executed copy
-src/                       Shared audit and analysis implementation
-figures/eda/               Development-only vector charts
-results/eda/               Split manifest, tables, audit trail, test logs
-tests/                     Synthetic edge cases and source invariants
-references/                Publisher metadata and source attribution
-report/                    Phase 2 findings and Phase 3 decision
-input/                     Original Phase 2 handoff protocol
-```
+The [protocol](configs/research_protocol.json) records alpha=.10, methods, windows, hashes and seed. [Holdout exposure](results/integration/holdout_exposure.json) states that a previous cloud evaluation already viewed London test labels.
 
-The source SHA-256 is `db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446`. The processed table SHA-256 is `9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8`.
+## Reproduce
 
-## Reproduce Phase 2
+CPU-only Python 3.13 with [requirements.txt](requirements.txt) was used in this reconstruction. From the repository root:
 
-Python 3.9+ is sufficient; the current pipeline uses only the standard library and does not need a GPU. From the repository root:
+~~~bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m src.run_pipeline --stage all --smoke
+~~~
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 tools_run_notebook.py notebooks/01_EDA.ipynb
-```
+Smoke runs the unit tests and one synthetic stream in `results/simulation_smoke/`; it does not evaluate London test outcomes. Full explicit reproduction of the **already viewed** retrospective stream:
 
-The second command runs every code cell in a fresh process and saves `notebooks/01_EDA_executed.ipynb`. The notebook invokes the same `src/` functions as the tests. It expects the repository root as working directory. Sixteen charts are exported as SVG; native Jupyter execution, PNG export, and raster visual review were not verified in the original environment. See [test logs](results/eda/test_execution.log) and [notebook execution log](results/eda/notebook_execution.log).
+~~~bash
+.venv/bin/python -m src.run_pipeline --stage all --allow-retrospective-test
+~~~
 
-## Data provenance and attribution
+This refits the Phase 4 recipe on development only, runs rank checks and 1,700 synthetic streams, then evaluates London and regenerates figures and report. It takes several minutes on CPU. Individual stages: `--stage tests|quantiles|rank|simulation|empirical|figures|report`; `empirical` requires `--allow-retrospective-test`. The four new notebooks explain the shared source implementation and run via `python tools_run_notebook.py notebooks/04_Conformal_Prediction.ipynb`. Run `python -m unittest discover -s tests -v` for tests. [Research smoke CI](.github/workflows/research-smoke.yml) is configured, but remote execution is not claimed before a verified push.
 
-The dataset was prepared by Hristo Mavrodiev from Transport for London cycle hire starts, Freemeteo weather, and UK holiday data. See the [publisher dataset](https://www.kaggle.com/datasets/hmavrodiev/london-bike-sharing-dataset) and [author metadata](https://github.com/hristo-mavrodiev/London_bicycle_predictions/blob/master/README.md). **Powered by TfL Open Data.** Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]. This is an independent student analysis and is not endorsed by TfL.
+## Files and publication boundary
 
-## Phase 3: recorded-clock baseline prototype
+The raw and cleaned CSVs were already tracked in the original repository; this revision preserves their bytes. Source SHA-256 `db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446`; cleaned SHA-256 `9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8`. `src/` is the implementation of record, `notebooks/` narrates it, `figures/` holds vector charts, `results/` publishes aggregate tables and manifests, and `report/` holds analyses, the [PDF](report/research_report.pdf), and the [CV description](report/cv_project_description.md). Row-level London predictions, calibration scores, audits and fitted model binaries are ignored and regenerated locally. The [Phase 5–8 handoff](input/Phase5_to_8_Integrated_Research_Handoff.md) is retained.
 
-Phase 3 implements exact-key daily and weekly seasonal persistence, OLS, Ridge, and deterministic shallow-tree squared-loss boosting. All current model scores use **development-only** expanding-window folds; calibration and test outcomes are reserved. The provisional operational contract assumes a completed previous recorded-hour count is released immediately. Unknown timezone, DST handling, timestamp interval labeling and release latency prevent an elapsed-hour or fully deployed advance-forecast claim.
+## Source and limits
 
-Run `python3 -m unittest discover -s tests -v` and `python3 -m src.run_baselines` from the project root. The implementation requires only Python's standard library because this local environment could not resolve the package index for scikit-learn. Its locked, reduced CPU grid is documented in [the Phase 3 configuration](configs/phase3_baselines.json). See [model report](report/phase3_baseline_report.md), [mathematics](report/phase3_math_derivations.md), and [Phase 4 handoff](report/phase4_readiness.md) for results and limits. Re-run and verify independently before citing the estimates. This directory currently has no `.git` metadata or verified GitHub remote; remote publication is pending.
+The [publisher dataset](https://www.kaggle.com/datasets/hmavrodiev/london-bike-sharing-dataset) combines TfL rentals with weather and holidays. **Powered by TfL Open Data.** Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]. No endorsement by TfL is implied. [Romano, Patterson and Candès (2019)](https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html) introduced CQR; [Gibbs and Candès (2021)](https://proceedings.neurips.cc/paper_files/paper/2021/hash/0d441de75945e5acbc865406fc9a2559-Abstract.html) motivate shift research. Rolling score windows here are not ACI.
+
+Timezone, DST handling, observation-interval labeling and actual count-release latency are unverified. The restricted proxy issues at recorded key t−1, uses exact-key history and assumes the previous completed count is released immediately. Previous full-period EDA exposure is uncertain and a cloud run already examined test outcomes. London findings are retrospective and do not inherit an exchangeable finite-sample guarantee under temporal dependence.

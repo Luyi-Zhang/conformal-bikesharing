@@ -1,0 +1,20 @@
+{
+  "raw_sha": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+  "cleaned_sha": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+  "split_sha": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d",
+  "point_model_sha": "c7ddd44e65dbf2ba27698f45a3cc0f2465abbd27a730019c564a08882abcb91f",
+  "quantile_model_sha": "2834c67ae659ecd730b2a9891fca95a12a31ffa848bf3add031b47cce4adeadc",
+  "protocol_sha": "778344340d99634105f4d571aab2bcce005c2e2bdce32fbdb1299b7ccaa2da0c",
+  "calibration_eligible": 3290,
+  "test_eligible": 3323,
+  "predictions": 29907,
+  "method_count": 9,
+  "first_test": "2016-08-10 00:00:00",
+  "last_test": "2017-01-03 23:00:00",
+  "first_origin": "2016-08-09 23:00:00",
+  "fixed_pool_n": 3290,
+  "readiness": "READY_WITH_LIMITATIONS",
+  "retrospective": true,
+  "actual_release_time_unknown": true,
+  "episode_count": 2
+}

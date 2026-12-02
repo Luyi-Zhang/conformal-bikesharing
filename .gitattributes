@@ -1,0 +1,4 @@
+*.pdf binary
+*.svg -whitespace
+*.csv -whitespace
+input/Phase5_to_8_Integrated_Research_Handoff.md -whitespace

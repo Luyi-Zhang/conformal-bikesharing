@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": {
+    "sha:data/raw/london_merged.csv": true,
+    "sha:data/processed/london_cleaned.csv": true,
+    "sha:results/eda/split_manifest.json": true,
+    "sha:configs/phase3_baselines.json": true,
+    "trusted_quantile_model": true,
+    "population": true,
+    "simulation": true,
+    "rank": true,
+    "trajectory": true,
+    "report:fixed_cqr": true,
+    "report:rolling_cqr_168": true,
+    "markdown_links": true,
+    "pdf_page_count": true,
+    "local_only_exclusions": true,
+    "no_new_raw_tables": true
+  },
+  "bad_links": [],
+  "violations": [],
+  "pdf_pages": 6,
+  "tracked_files": 175
+}

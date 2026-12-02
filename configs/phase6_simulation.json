@@ -1,0 +1,1 @@
+{"scenario_strengths":{"unshifted":[0],"abrupt_location":[0.5,1,2],"gradual_location":[0.5,1,2],"variance":[1.25,1.5,2],"covariate":[0.5,1,2],"dependence":[0.3,0.7,0.9],"combined":[1]},"repetitions":100,"seed":6206,"proper_training_steps":1440,"calibration_steps":1440,"test_steps":2880,"change_offset":720,"alpha":0.1,"windows":[24,72,168,336,720]}

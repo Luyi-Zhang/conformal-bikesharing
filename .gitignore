@@ -8,3 +8,12 @@ __pycache__/
 /results/baselines/evaluation_eligibility.csv
 /results/baselines/final_models.json
 /notebooks/*_executed.ipynb
+/results/quantile_regression/trusted_development_models.joblib
+/results/quantile_regression/selected_development_oof.csv
+/results/simulation_smoke/
+/results/empirical/predictions.csv
+/results/empirical/window_audit.csv
+/results/empirical/calibration_scores.csv
+/results/empirical/evaluation_eligibility.csv
+/results/empirical/rolling_metrics.csv
+/results/empirical/paired_differences.csv
