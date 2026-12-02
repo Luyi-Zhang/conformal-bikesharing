@@ -1,0 +1,28 @@
+{
+  "python": "3.13.12",
+  "dependencies": "standard library only; numpy, scikit-learn, matplotlib, Jupyter unavailable",
+  "commands": {
+    "python3 -m unittest discover -s tests -v": "11 tests OK",
+    "python3 -m src.run_baselines": "two completed independent runs",
+    "python3 -m src.baseline_diagnostics": "10 SVG figures generated",
+    "python3 -m src.baseline_audit": "individual coverage and provenance generated",
+    "python3 tools_run_notebook.py notebooks/02_Baseline_Models.ipynb": "3 code cells executed cleanly in fresh process"
+  },
+  "integrity_hashes": {
+    "data/raw/london_merged.csv": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+    "data/processed/london_cleaned.csv": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+    "results/eda/split_manifest.json": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d"
+  },
+  "common_targets": 1952,
+  "total_validation_targets": 2008,
+  "unique_prediction_keys": true,
+  "no_reserved_target_keys": true,
+  "determinism": "exact SHA-256 matches in model comparison, search, selected OOF predictions, and final JSON models across independent runs",
+  "skipped": [
+    "native Jupyter kernel execution",
+    "full 12-candidate scikit-learn search",
+    "GitHub synchronization: no local .git or verified remote"
+  ],
+  "research_readiness": "READY_WITH_LIMITATIONS",
+  "github_status": "LOCAL_COMPLETE_REMOTE_PENDING"
+}

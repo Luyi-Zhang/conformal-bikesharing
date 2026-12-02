@@ -1,0 +1,10 @@
+{
+  "raw_sha": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+  "processed_sha": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+  "split_sha": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d",
+  "config_sha": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+  "readiness": "READY_WITH_LIMITATIONS",
+  "time_basis": "unknown-zone naive recorded-clock proxy; no elapsed-hour guarantee",
+  "development_rows": 10459,
+  "prior_test_exposure": "unknown"
+}

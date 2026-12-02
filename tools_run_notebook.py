@@ -18,5 +18,5 @@ for index,cell in enumerate(book['cells'],1):
         print(stream.getvalue());traceback.print_exc();sys.exit(1)
     cell['execution_count']=index;cell['outputs']=[{'output_type':'stream','name':'stdout','text':stream.getvalue().splitlines(True)}]
     print(f'Cell {index}: OK')
-output=path.with_name('01_EDA_executed.ipynb');output.write_text(json.dumps(book,indent=1,ensure_ascii=False)+'\n')
+output=path.with_name(path.stem+'_executed.ipynb');output.write_text(json.dumps(book,indent=1,ensure_ascii=False)+'\n')
 print(f'Executed cleanly: {output}')

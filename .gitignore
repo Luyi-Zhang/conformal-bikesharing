@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .venv/
+# Keep source data and row-level experiment outputs local pending redistribution review.
+/data/raw/
+/data/processed/
+/results/baselines/development_oof_predictions.csv
+/results/baselines/evaluation_eligibility.csv
+/results/baselines/final_models.json
+/notebooks/*_executed.ipynb

@@ -1,0 +1,6 @@
+{
+  "phase2_eda": "Full-period exploration may have exposed reserved outcomes; precise exposure cannot be established.",
+  "phase4": "Development-only quantile tuning per available report.",
+  "prior_cloud_phase7": "Test outcomes were evaluated in a prior completed but inaccessible cloud working copy; this run is a reconstruction.",
+  "current_status": "retrospective exploratory evaluation, not an untouched final test"
+}

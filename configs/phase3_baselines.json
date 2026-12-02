@@ -1,0 +1,20 @@
+{
+  "version": "3.0-offline-recorded-clock-proxy",
+  "data_sha256": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+  "source_sha256": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+  "split_sha256": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d",
+  "development_end_exclusive": "2016-03-17 00:00:00",
+  "time_basis": "unknown-zone naive recorded-clock proxy; no elapsed-hour guarantee",
+  "target_and_origin": "recorded target label t; issue before t, origin labeled t-1; assumes immediately released completed count at t-1",
+  "forecast": "sequential one-recorded-clock-step ahead; no interval start/end metadata verified",
+  "features": ["lag_1", "lag_24", "lag_168", "trailing_mean_24", "hour_sin", "hour_cos", "dow_sin", "dow_cos", "month_sin", "month_cos", "weekend"],
+  "unavailable": ["realized target-hour weather", "publisher holiday flag", "publisher season code"],
+  "folds": "three final consecutive 28-day development blocks, expanding training with one-clock-hour release purge",
+  "comparison": "fixed common targets with all exact-offset lags and complete trailing window; missing exact joins excluded with reason before scoring",
+  "selection": "pooled out-of-fold MAE, deterministic ties prefer simpler configuration and Seasonal/OLS/Ridge/Boosting",
+  "postprocess": "max(0, raw_prediction), no integer rounding",
+  "ridge_alpha": [0.1, 10.0, 1000.0],
+  "boosting_candidates": [{"n_estimators": 40, "learning_rate": 0.1, "max_depth": 2, "min_samples_leaf": 20}, {"n_estimators": 80, "learning_rate": 0.1, "max_depth": 2, "min_samples_leaf": 20}],
+  "seed": 42,
+  "search_budget_note": "Reduced CPU-only offline reference grid, fixed before scoring; not the 12-candidate scikit-learn default in handoff. Custom deterministic squared-loss trees, no subsampling or early stopping."
+}

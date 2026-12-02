@@ -1,0 +1,29 @@
+{
+  "selected": {
+    "seasonal_": "seasonal_168",
+    "ridge_": "ridge_10.0",
+    "boost_": "boost_80_2",
+    "ols": "ols"
+  },
+  "primary": "boost_80_2",
+  "features": [
+    "lag_1",
+    "lag_24",
+    "lag_168",
+    "trailing_mean_24",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "weekend"
+  ],
+  "postprocessing": "max(0, raw_prediction), no integer rounding",
+  "training": "development only; last label strictly before first calibration origin",
+  "train_rows": 9831,
+  "last_train_label": "2016-03-16 22:00:00",
+  "config_sha": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+  "models_sha": "c7ddd44e65dbf2ba27698f45a3cc0f2465abbd27a730019c564a08882abcb91f",
+  "interface": "src.predict_baselines.predict_at(t, history, candidate, models)"
+}

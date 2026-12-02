@@ -1,0 +1,12 @@
+name,source,reference,earliest_availability,encoding,missingness,primary
+lag_1,historical released demand,t-1,at or before assumed t-1 origin,fold training z-score,ineligible if any missing key,True
+lag_24,historical released demand,t-24,at or before assumed t-1 origin,fold training z-score,ineligible if any missing key,True
+lag_168,historical released demand,t-168,at or before assumed t-1 origin,fold training z-score,ineligible if any missing key,True
+trailing_mean_24,historical released demand,"complete [t-24,t-1]",at or before assumed t-1 origin,fold training z-score,ineligible if any missing key,True
+hour_sin,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+hour_cos,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+dow_sin,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+dow_cos,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+month_sin,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+month_cos,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
+weekend,recorded target label,known calendar label,before issuance,fixed cyclic/indicator then fold z-score,deterministic,True
