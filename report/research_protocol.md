@@ -1,6 +1,6 @@
 # Research protocol and scope
 
-This repository reconstructs the recorded-clock London research after a previous completed cloud commit was unavailable on this computer. The original Phase 4 package could not be transferred here. Its selected model recipe and results were documented in the earlier Phase 4 report, and this repository refits that recipe using exactly matching raw, cleaned, split and Phase 3 configuration bytes. Its development predictions must be checked against the earlier reported development score before empirical use.
+This repository integrates the recorded-clock London research from the inherited Phase 2/3 repository, the recovered original Phase 4 package, and the Phase 5–8 implementation. The original selected model checksums match the frozen Phase 4 manifest; its numeric tree export drives the retrospective empirical evaluation. Raw, cleaned, split and Phase 3 configuration bytes retain their recorded fingerprints.
 
 The machine-readable [protocol](../configs/research_protocol.json) fixes 90% nominal intervals, signed CQR, a frozen Phase 3 point booster, the selected Phase 4 quantile booster, fixed and expanding calibration, rolling W=24/72/168/336/720 eligible scores, and W=168 as the operational reference. A known nonnegative support is applied to London counts; synthetic continuous outcomes are unrestricted. Thresholds use the ceil((n+1)(1-alpha)) order statistic, including infinite full-support cases. A score is available only after the corresponding label release.
 

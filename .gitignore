@@ -10,6 +10,9 @@ __pycache__/
 /notebooks/*_executed.ipynb
 /results/quantile_regression/trusted_development_models.joblib
 /results/quantile_regression/selected_development_oof.csv
+/results/quantile_regression/development_oof_predictions.csv
+/results/quantile_regression/evaluation_eligibility.csv
+/results/quantile_regression/local_models/
 /results/simulation_smoke/
 /results/empirical/predictions.csv
 /results/empirical/window_audit.csv

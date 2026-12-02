@@ -13,9 +13,9 @@ class EmpiricalProtocolTests(unittest.TestCase):
                          ("data/processed/london_cleaned.csv","processed_sha256"),
                          ("results/eda/split_manifest.json","split_sha256")):
             self.assertEqual(hashlib.sha256((ROOT/file).read_bytes()).hexdigest(),p[key])
-        q=json.loads((ROOT/"results/quantile_regression/reconstruction_manifest.json").read_text())
+        q=json.loads((ROOT/"results/quantile_regression/final_quantile_model_manifest.json").read_text())
         self.assertLess(q["last_train_label"],"2016-03-16 23:00:00")
-        self.assertEqual(q["train_rows"],9831)
+        self.assertEqual(q["train_n"],9831)
     def test_recompute_saved_predictions(self):
         path=ROOT/"results/empirical/predictions.csv"
         if not path.exists():self.skipTest("empirical run not yet completed")

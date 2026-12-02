@@ -5,7 +5,12 @@
     "cleaned_sha": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
     "split_sha": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d",
     "point_model_sha": "c7ddd44e65dbf2ba27698f45a3cc0f2465abbd27a730019c564a08882abcb91f",
-    "quantile_model_sha": "2834c67ae659ecd730b2a9891fca95a12a31ffa848bf3add031b47cce4adeadc",
+    "quantile_model_sha": "aa4756b15019f0eaa8c10912044d8164b6c67ece676367ff67abe0aab04b77a6",
+    "quantile_source_model_sha256": {
+      "0.05": "05792a9d2f8157c8954ddaca598cad468f34ce7e0b4a152dba212943c89d178b",
+      "0.5": "0a1c53ca95c1b16561ddf445a3ca8178eb2152d1de61b6872e9232ee360f3dea",
+      "0.95": "eb6bc81bafba1a68f201c3b6f65b503709cb41e2e4db9815f1254163cd8daa27"
+    },
     "protocol_sha": "778344340d99634105f4d571aab2bcce005c2e2bdce32fbdb1299b7ccaa2da0c",
     "calibration_eligible": 3290,
     "test_eligible": 3323,
@@ -31,10 +36,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.8832380379175444,
-      "coverage_gap": -0.016761962082455617,
-      "mean_width": 678.597080856296,
-      "mean_interval_score": 974.1923904628433,
+      "coverage": 0.8835389708095095,
+      "coverage_gap": -0.016461029190490528,
+      "mean_width": 673.4101988575784,
+      "mean_interval_score": 966.3504571660155,
       "small_group": false
     },
     {
@@ -63,10 +68,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.9163406560337045,
-      "coverage_gap": 0.016340656033704493,
-      "mean_width": 709.8994639291552,
-      "mean_interval_score": 975.0208931396224,
+      "coverage": 0.91784532049353,
+      "coverage_gap": 0.017845320493529937,
+      "mean_width": 705.2644763451478,
+      "mean_interval_score": 967.2527405993192,
       "small_group": false
     },
     {
@@ -79,10 +84,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.9133313271140535,
-      "coverage_gap": 0.013331327114053493,
-      "mean_width": 704.3241937265348,
-      "mean_interval_score": 974.1966746456746,
+      "coverage": 0.9121275955461932,
+      "coverage_gap": 0.012127595546193137,
+      "mean_width": 699.6259545939002,
+      "mean_interval_score": 966.3756654097765,
       "small_group": false
     },
     {
@@ -95,10 +100,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.9250677099006921,
-      "coverage_gap": 0.02506770990069207,
-      "mean_width": 811.2250211858053,
-      "mean_interval_score": 988.788199868879,
+      "coverage": 0.9226602467649714,
+      "coverage_gap": 0.02266024676497136,
+      "mean_width": 806.4741748881224,
+      "mean_interval_score": 981.7109915776106,
       "small_group": false
     },
     {
@@ -113,8 +118,8 @@
       "n_full": 0,
       "coverage": 0.9034005416792056,
       "coverage_gap": 0.00340054167920556,
-      "mean_width": 743.6648809720351,
-      "mean_interval_score": 987.436381198449,
+      "mean_width": 738.2299376605719,
+      "mean_interval_score": 979.4490006978391,
       "small_group": false
     },
     {
@@ -127,10 +132,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.9067108034908216,
-      "coverage_gap": 0.0067108034908215375,
-      "mean_width": 718.3794936876604,
-      "mean_interval_score": 978.9223639742113,
+      "coverage": 0.9100210653024375,
+      "coverage_gap": 0.010021065302437515,
+      "mean_width": 714.7623566995672,
+      "mean_interval_score": 971.3668966303953,
       "small_group": false
     },
     {
@@ -143,10 +148,10 @@
       "n_finite": 3323,
       "n_empty": 0,
       "n_full": 0,
-      "coverage": 0.9003912127595546,
-      "coverage_gap": 0.00039121275955456003,
-      "mean_width": 703.0911824404882,
-      "mean_interval_score": 974.4330198034555,
+      "coverage": 0.9015949443274149,
+      "coverage_gap": 0.0015949443274149155,
+      "mean_width": 697.8991448022023,
+      "mean_interval_score": 966.5474504202415,
       "small_group": false
     },
     {
@@ -161,8 +166,8 @@
       "n_full": 0,
       "coverage": 0.8976828167318688,
       "coverage_gap": -0.00231718326813124,
-      "mean_width": 694.8838723214883,
-      "mean_interval_score": 974.9764099832407,
+      "mean_width": 691.6896268432714,
+      "mean_interval_score": 967.4267103901755,
       "small_group": false
     }
   ]

@@ -3,7 +3,12 @@
   "cleaned_sha": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
   "split_sha": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d",
   "point_model_sha": "c7ddd44e65dbf2ba27698f45a3cc0f2465abbd27a730019c564a08882abcb91f",
-  "quantile_model_sha": "2834c67ae659ecd730b2a9891fca95a12a31ffa848bf3add031b47cce4adeadc",
+  "quantile_model_sha": "aa4756b15019f0eaa8c10912044d8164b6c67ece676367ff67abe0aab04b77a6",
+  "quantile_source_model_sha256": {
+    "0.05": "05792a9d2f8157c8954ddaca598cad468f34ce7e0b4a152dba212943c89d178b",
+    "0.5": "0a1c53ca95c1b16561ddf445a3ca8178eb2152d1de61b6872e9232ee360f3dea",
+    "0.95": "eb6bc81bafba1a68f201c3b6f65b503709cb41e2e4db9815f1254163cd8daa27"
+  },
   "protocol_sha": "778344340d99634105f4d571aab2bcce005c2e2bdce32fbdb1299b7ccaa2da0c",
   "calibration_eligible": 3290,
   "test_eligible": 3323,

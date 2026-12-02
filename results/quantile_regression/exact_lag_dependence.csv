@@ -1,0 +1,13 @@
+family,kind,recorded_lag,n_pairs,pearson
+linear,median_residual,1,1945,0.6649674619827292
+linear,miss_indicator,1,1945,0.29035844459066096
+linear,median_residual,24,1824,0.33096048552136753
+linear,miss_indicator,24,1824,0.12051031187661612
+linear,median_residual,168,1424,-0.10552357957313119
+linear,miss_indicator,168,1424,0.26038287390863807
+boost,median_residual,1,1945,0.5699213226262673
+boost,miss_indicator,1,1945,0.20738645280316026
+boost,median_residual,24,1824,0.36980155269329007
+boost,miss_indicator,24,1824,0.11731525423626568
+boost,median_residual,168,1424,0.028333120916638643
+boost,miss_indicator,168,1424,0.013116302806528597

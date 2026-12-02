@@ -1,0 +1,19 @@
+{
+  "input_hashes": {
+    "configs/phase3_baselines.json": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+    "data/processed/london_cleaned.csv": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+    "data/raw/london_merged.csv": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+    "results/eda/split_manifest.json": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d"
+  },
+  "config_sha256": "fa1f848598acace9886173be091f4198b6745fafd2d6a7f7d4021207dd6e801a",
+  "time_semantics": "unknown-zone naive recorded-clock proxy; no elapsed-hour guarantee",
+  "forecast": "sequential one-recorded-clock-step ahead; no interval start/end metadata verified",
+  "phase3_config_sha256": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+  "prior_test_exposure": "Unknown; earlier project EDA may have inspected full data. Do not claim a pristine blind test.",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  }
+}

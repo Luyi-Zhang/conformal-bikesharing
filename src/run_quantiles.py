@@ -18,9 +18,12 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def run(root):
     root=Path(root)
     cfg=json.loads((root/"configs/phase3_baselines.json").read_text())
-    recipe=json.loads((root/"configs/phase4_quantiles_reconstructed.json").read_text())
-    if recipe["params"]!={**PARAMS,"loss":"quantile"} or tuple(recipe["levels"])!=LEVELS:
-        raise ValueError("reconstructed recipe differs from source implementation")
+    recipe=json.loads((root/"configs/phase4_quantiles.json").read_text())
+    if sha(root/"configs/phase4_quantiles.json")!="fa1f848598acace9886173be091f4198b6745fafd2d6a7f7d4021207dd6e801a":
+        raise ValueError("original Phase 4 frozen config fingerprint mismatch")
+    selected=recipe["boost_candidates"][3]
+    if selected!={k:PARAMS[k] for k in selected} or tuple(recipe["quantiles"])!=LEVELS:
+        raise ValueError("selected Phase 4 recipe differs from source implementation")
     data=root/"data/processed/london_cleaned.csv"
     split=root/"results/eda/split_manifest.json"
     if sha(data)!=cfg["data_sha256"] or sha(split)!=cfg["split_sha256"]: raise ValueError("input fingerprint mismatch")
@@ -53,9 +56,9 @@ def run(root):
                   last_train_label=str(final[-1][0]),model_sha=sha(local),
                   raw_sha=sha(root/"data/raw/london_merged.csv"),cleaned_sha=sha(data),
                   split_sha=sha(split),development_oof_n=len(oof),development_metrics=metric,
-                  recipe_sha=sha(root/"configs/phase4_quantiles_reconstructed.json"),
-                  sklearn_version=sklearn.__version__,notice="Rebuilt from frozen Phase 4 recipe; package unavailable in this environment")
-    (out/"reconstruction_manifest.json").write_text(json.dumps(manifest,indent=2,allow_nan=False)+"\n")
+                  recipe_sha=sha(root/"configs/phase4_quantiles.json"),
+                  sklearn_version=sklearn.__version__,notice="Original Phase 4 package recovered; models refitted from original scaled pipeline source.")
+    (out/"refit_diagnostic_manifest.json").write_text(json.dumps(manifest,indent=2,allow_nan=False)+"\n")
     print(json.dumps(manifest,indent=2))
     return models,manifest
 

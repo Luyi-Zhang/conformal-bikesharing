@@ -5,11 +5,11 @@ import json
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-import joblib
 import numpy as np
 from src.features import lookup,origin
 from src.predict_baselines import predict_at
-from src.quantile_models import forecast
+from src.features import features
+from src.portable_quantiles import load as load_quantiles,predict as predict_quantiles
 from src.calibration_windows import Event,run_stream,issued_set,METHODS
 from src.conformal_metrics import evaluate
 
@@ -25,27 +25,37 @@ def run(root):
     e_cfg=json.loads((root/"configs/phase7_empirical.json").read_text())
     if e_cfg["alpha"]!=protocol["alpha"] or e_cfg["windows"]!=protocol["windows"] or e_cfg["primary_window"]!=protocol["primary_window"]:
         raise ValueError("empirical configuration differs from protocol")
-    qmanifest=json.loads((root/"results/quantile_regression/reconstruction_manifest.json").read_text())
+    qmanifest=json.loads((root/"results/quantile_regression/final_quantile_model_manifest.json").read_text())
     data=root/"data/processed/london_cleaned.csv";split=root/"results/eda/split_manifest.json"
     if sha(data)!=protocol["processed_sha256"] or sha(split)!=protocol["split_sha256"]:
         raise ValueError("data or split fingerprint mismatch")
-    model_file=root/"results/quantile_regression/trusted_development_models.joblib"
-    if sha(model_file)!=qmanifest["model_sha"]:raise ValueError("local trusted model checksum")
-    models=joblib.load(model_file)  # only locally fitted model with verified digest, never downloaded pickle
+    quantile_doc,quantile_sha=load_quantiles(root)
+    if sha(root/"configs/phase4_quantiles.json")!=qmanifest["config_sha256"]:
+        raise ValueError("Phase 4 config checksum mismatch")
     point_models=json.loads((root/"results/baselines/final_models.json").read_text())
     point_manifest=json.loads((root/"results/baselines/final_model_manifest.json").read_text())
     if sha(root/"results/baselines/final_models.json")!=point_manifest["models_sha"]:raise ValueError("point model")
-    if qmanifest["last_train_label"]>="2016-03-16 23:00:00":raise ValueError("quantile train leakage")
+    if qmanifest["last_train_label"]>="2016-03-16 23:00:00" or qmanifest["train_n"]!=9831:
+        raise ValueError("quantile train leakage or unexpected sample")
     observed=[]
     with data.open(newline="") as f:
         for r in csv.DictReader(f):observed.append((datetime.fromisoformat(r["timestamp"]),float(r["cnt"])))
     history=lookup(observed)
+    eligible_vectors={}
+    for t,_ in observed:
+        if datetime(2016,3,17)<=t<datetime(2017,1,4):
+            vector,status=features(t,history)
+            if status=="ok":eligible_vectors[t]=vector
+    vector_keys=list(eligible_vectors)
+    raw_batch,corrected_batch=predict_quantiles(quantile_doc,np.asarray(list(eligible_vectors.values())))
+    quantile_predictions={t:(raw_batch[i],corrected_batch[i]) for i,t in enumerate(vector_keys)}
     cal=[];test=[];elig=[];raw_by_time={}
     for t,y in observed:
         if t<datetime(2016,3,17):continue
         if t>=datetime(2017,1,4):break
         partition="calibration" if t<datetime(2016,8,10) else "test"
-        raw,corrected,qr_status=forecast(models,t,history)
+        qr_status="ok" if t in quantile_predictions else features(t,history)[1]
+        raw,corrected=quantile_predictions.get(t,(None,None))
         point,point_status=predict_at(t,history,point_manifest["primary"],point_models)
         valid=qr_status=="ok" and point_status=="ok"
         elig.append(dict(timestamp=str(t),origin=str(origin(t)),split=partition,eligible=valid,
@@ -131,7 +141,8 @@ def run(root):
             start=None
     write(out/"coverage_episodes.csv",episode,["method","start","end","endpoints"])
     manifest=dict(raw_sha=sha(root/"data/raw/london_merged.csv"),cleaned_sha=sha(data),split_sha=sha(split),
-                  point_model_sha=sha(root/"results/baselines/final_models.json"),quantile_model_sha=sha(model_file),
+                  point_model_sha=sha(root/"results/baselines/final_models.json"),quantile_model_sha=quantile_sha,
+                  quantile_source_model_sha256=quantile_doc["source_model_sha256"],
                   protocol_sha=sha(root/"configs/research_protocol.json"),calibration_eligible=len(cal),
                   test_eligible=len(test),predictions=len(preds),method_count=len(METHODS),
                   first_test=str(test[0].key),last_test=str(test[-1].key),

@@ -1,0 +1,84 @@
+{
+  "frozen": {
+    "linear": {
+      "candidate": "linear_00",
+      "parameters": {
+        "l1_alpha": 0.0
+      },
+      "models": {
+        "0.05": {
+          "local_path": "results/quantile_regression/local_models/linear_00_tau0.05.joblib",
+          "sha256": "f95b0e73d2956554fa608526597e2ce168f6ec9a8be6d00ae25d6a11cc8ad179"
+        },
+        "0.5": {
+          "local_path": "results/quantile_regression/local_models/linear_00_tau0.50.joblib",
+          "sha256": "acccfcb1fcb764e314dc941e3c0bfea205bae5c9d91eb42852ad1d519b589a13"
+        },
+        "0.95": {
+          "local_path": "results/quantile_regression/local_models/linear_00_tau0.95.joblib",
+          "sha256": "9ad6189cc16e8b0cbee8c7bd58ec6dd1a76d7b479a97de838ff7f384b5382dcb"
+        }
+      },
+      "warnings": {
+        "0.05": [],
+        "0.5": [],
+        "0.95": []
+      }
+    },
+    "boost": {
+      "candidate": "boost_03",
+      "parameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 20
+      },
+      "models": {
+        "0.05": {
+          "local_path": "results/quantile_regression/local_models/boost_03_tau0.05.joblib",
+          "sha256": "05792a9d2f8157c8954ddaca598cad468f34ce7e0b4a152dba212943c89d178b"
+        },
+        "0.5": {
+          "local_path": "results/quantile_regression/local_models/boost_03_tau0.50.joblib",
+          "sha256": "0a1c53ca95c1b16561ddf445a3ca8178eb2152d1de61b6872e9232ee360f3dea"
+        },
+        "0.95": {
+          "local_path": "results/quantile_regression/local_models/boost_03_tau0.95.joblib",
+          "sha256": "eb6bc81bafba1a68f201c3b6f65b503709cb41e2e4db9815f1254163cd8daa27"
+        }
+      },
+      "warnings": {
+        "0.05": [],
+        "0.5": [],
+        "0.95": []
+      }
+    }
+  },
+  "primary": "boost",
+  "levels": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "alpha": 0.1,
+  "train_n": 9831,
+  "last_train_label": "2016-03-16 22:00:00",
+  "feature_order": [
+    "lag_1",
+    "lag_24",
+    "lag_168",
+    "trailing_mean_24",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "weekend"
+  ],
+  "config_sha256": "fa1f848598acace9886173be091f4198b6745fafd2d6a7f7d4021207dd6e801a",
+  "time_semantics": "unknown-zone naive recorded-clock proxy; no elapsed-hour guarantee",
+  "origin_contract": "recorded target label t; issue before t, origin labeled t-1; assumes immediately released completed count at t-1",
+  "postprocess": "sort predicted quantiles rowwise, then max(0,q), no rounding",
+  "model_warning": "Load joblib only from this trusted local run with matching checksums and software versions"
+}

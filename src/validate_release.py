@@ -20,12 +20,15 @@ def run():
                      ("results/eda/split_manifest.json","split_sha256"),
                      ("configs/phase3_baselines.json","phase3_config_sha256")):
         checks[f"sha:{name}"]=sha(ROOT/name)==cfg[key]
-    q=json.loads((ROOT/"results/quantile_regression/reconstruction_manifest.json").read_text())
-    model=ROOT/"results/quantile_regression/trusted_development_models.joblib"
-    if model.exists():checks["trusted_quantile_model"]=sha(model)==q["model_sha"]
+    q=json.loads((ROOT/"results/quantile_regression/final_quantile_model_manifest.json").read_text())
+    from src.portable_quantiles import load
+    doc,portable_sha=load(ROOT)
+    checks["phase4_config"]=sha(ROOT/"configs/phase4_quantiles.json")==q["config_sha256"]
+    checks["portable_quantile_model"]=portable_sha==json.loads((ROOT/"results/empirical/input_manifest.json").read_text())["quantile_model_sha"]
     e=json.loads((ROOT/"results/empirical/input_manifest.json").read_text())
     s=json.loads((ROOT/"results/simulation/run_manifest.json").read_text())
     checks["population"]=e["calibration_eligible"]==3290 and e["test_eligible"]==3323 and e["predictions"]==9*3323
+    checks["source_quantile_models"]=e["quantile_source_model_sha256"]==doc["source_model_sha256"]
     checks["simulation"]=s["replicate_rows"]==61200 and s["failures"]==0 and len(rows(ROOT/"results/simulation/replicate_metrics.csv"))==61200
     checks["rank"]=len(rows(ROOT/"results/conformal/synthetic_rank_checks.csv"))==70000
     checks["trajectory"]=len(rows(ROOT/"results/simulation/coverage_trajectories_summary.csv"))==1026

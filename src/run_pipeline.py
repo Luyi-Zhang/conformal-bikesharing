@@ -21,7 +21,7 @@ def main():
         if args.stage in ("all","simulation"):call("-m","src.run_simulations","--smoke","--seed","999")
         print("Smoke complete; empirical labels were not evaluated.")
         return
-    if args.stage in ("all","quantiles"):call("-m","src.run_quantiles")
+    if args.stage=="quantiles":call("-m","src.run_quantiles")
     if args.stage in ("all","rank"):call("-m","src.run_rank_checks")
     if args.stage in ("all","simulation"):
         call("-m","src.run_simulations")

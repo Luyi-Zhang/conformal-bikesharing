@@ -1,0 +1,39 @@
+{
+  "research": "core empirical results verified in recovered working copy; integration with original Phase 3 project BLOCKED",
+  "github": "REMOTE_PENDING: original Git repository and verified remote unavailable",
+  "commands": {
+    "python3 -m src.run_quantile_regression --config configs/phase4_quantiles.json": "exit 0, two independent full runs; 30 candidate-folds/90 quantile fits plus 6 final fits",
+    "python3 -m src.quantile_diagnostics": "exit 0, 10 figures plus group/temporal/exact-lag CSVs",
+    "python3 -m unittest discover -s tests -v": "exit 0, 7 tests",
+    "python3 tools_run_notebook.py notebooks/03_Quantile_Regression.ipynb": "exit 0, three code cells in fresh process",
+    "python3 -m src.validate_quantile_run": "exit 0, pooled and row-level integrity checks"
+  },
+  "repeat": {
+    "development_oof_predictions.csv": "exact SHA-256 match",
+    "quantile_model_comparison.json": "exact SHA-256 match",
+    "final_quantile_model_manifest.json": "exact SHA-256 match",
+    "fold_metrics.csv": "exact SHA-256 match"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "input_hashes": {
+    "configs/phase3_baselines.json": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+    "data/processed/london_cleaned.csv": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+    "data/raw/london_merged.csv": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+    "results/eda/split_manifest.json": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d"
+  },
+  "config_sha256": "fa1f848598acace9886173be091f4198b6745fafd2d6a7f7d4021207dd6e801a",
+  "calibration_test_outcomes_used": false,
+  "prior_phase3_artifacts_available": false,
+  "limitations": [
+    "original Phase 2/3 repository and row-level baseline outputs absent from this execution environment",
+    "timestamp zone/DST/count release latency unknown",
+    "previous test exposure unknown",
+    "native Jupyter kernel absent; notebook cells executed by clean-process runner"
+  ]
+}

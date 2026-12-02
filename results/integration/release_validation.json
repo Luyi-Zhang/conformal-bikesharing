@@ -5,8 +5,10 @@
     "sha:data/processed/london_cleaned.csv": true,
     "sha:results/eda/split_manifest.json": true,
     "sha:configs/phase3_baselines.json": true,
-    "trusted_quantile_model": true,
+    "phase4_config": true,
+    "portable_quantile_model": true,
     "population": true,
+    "source_quantile_models": true,
     "simulation": true,
     "rank": true,
     "trajectory": true,
@@ -20,5 +22,5 @@
   "bad_links": [],
   "violations": [],
   "pdf_pages": 6,
-  "tracked_files": 175
+  "tracked_files": 172
 }

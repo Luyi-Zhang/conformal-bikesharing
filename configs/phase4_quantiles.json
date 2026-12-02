@@ -1,0 +1,89 @@
+{
+  "status": "FROZEN_BEFORE_SCORING",
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "nominal_miscoverage": 0.1,
+  "linear_candidates": [
+    {
+      "l1_alpha": 0.0
+    },
+    {
+      "l1_alpha": 0.001
+    },
+    {
+      "l1_alpha": 0.01
+    },
+    {
+      "l1_alpha": 0.1
+    }
+  ],
+  "boost_candidates": [
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "min_samples_leaf": 40
+    },
+    {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "min_samples_leaf": 40
+    }
+  ],
+  "selection": "pooled development OOF interval score, same candidate for all levels; ties simpler then ID, then linear",
+  "postprocess": "sort predicted quantiles rowwise, then max(0,q), no rounding",
+  "minimum_descriptive_group_n": 30,
+  "seed": 42,
+  "expected_prior_common_n": 1952,
+  "input_hashes": {
+    "configs/phase3_baselines.json": "e45f2fc7c8c94ab9bc08db5ed5c5cf6d373c045198513f64cd4addd7945eaf1f",
+    "data/processed/london_cleaned.csv": "9fb35a159e72cb10b8add109dee016063c8b222a953842c7572434624bc691a8",
+    "data/raw/london_merged.csv": "db881c26314329377f81265480856f2fe4fb049fc1e79bd5f548813c99c4c446",
+    "results/eda/split_manifest.json": "365923a6f3efe869d458f85eca2c4fddf301ed00f5689f9e016afbd582d3578d"
+  },
+  "folds": [
+    {
+      "id": "fold_1",
+      "validation_start": "2015-12-24 00:00:00",
+      "validation_end_exclusive": "2016-01-21 00:00:00"
+    },
+    {
+      "id": "fold_2",
+      "validation_start": "2016-01-21 00:00:00",
+      "validation_end_exclusive": "2016-02-18 00:00:00"
+    },
+    {
+      "id": "fold_3",
+      "validation_start": "2016-02-18 00:00:00",
+      "validation_end_exclusive": "2016-03-17 00:00:00"
+    }
+  ]
+}

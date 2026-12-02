@@ -1,0 +1,12 @@
+name,source,reference,available_by_origin,missing_policy,preprocessing
+lag_1,historical released demand,t-1,True,target ineligible if any exact history key missing,fold-training StandardScaler
+lag_24,historical released demand,t-24,True,target ineligible if any exact history key missing,fold-training StandardScaler
+lag_168,historical released demand,t-168,True,target ineligible if any exact history key missing,fold-training StandardScaler
+trailing_mean_24,historical released demand,"complete [t-24,t-1]",True,target ineligible if any exact history key missing,fold-training StandardScaler
+hour_sin,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+hour_cos,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+dow_sin,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+dow_cos,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+month_sin,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+month_cos,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
+weekend,deterministic recorded target label,known calendar,True,deterministic,fold-training StandardScaler
